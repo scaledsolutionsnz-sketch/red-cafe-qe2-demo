@@ -1,49 +1,54 @@
 <!DOCTYPE html>
 <html lang="en-NZ">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Leave a Review | Red Cafe QE2</title>
-<meta name="description" content="Tell us how we did at Red Cafe QE2. Your feedback helps us keep the coffee strong and the welcome warm.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23c4402e'/%3E%3Ctext x='50' y='70' font-family='Arial' font-size='58' font-weight='bold' fill='white' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800;900&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leave a Review | Red Cafe QE2</title>
+  <meta name="description" content="Enjoyed Red Cafe QE2? Leave us a quick review — it helps other QEII locals find us." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d8392b'/%3E%3Ctext x='16' y='22' font-size='16' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<div class="review-wrap">
-  <div class="review-card">
-    <div class="dot">R</div>
-    <h1>How was your visit?</h1>
-    <p>Tap a star to rate your experience at Red Cafe QE2. It only takes a moment.</p>
-    <div class="star-row" id="stars">
-      <button class="star-btn" data-v="1" aria-label="1 star">★</button>
-      <button class="star-btn" data-v="2" aria-label="2 stars">★</button>
-      <button class="star-btn" data-v="3" aria-label="3 stars">★</button>
-      <button class="star-btn" data-v="4" aria-label="4 stars">★</button>
-      <button class="star-btn" data-v="5" aria-label="5 stars">★</button>
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" href="index.html"><span class="brand__dot">R</span> Red Cafe QE2</a>
+      <div class="nav__cta">
+        <a class="btn btn--primary" href="index.html">Back to site</a>
+      </div>
     </div>
-    <p class="review-hint">5 stars sends you to Google · lower ratings come straight to us privately.</p>
-    <a href="index.html" class="review-back">← Back to home</a>
-  </div>
-</div>
-<script>
-// 4–5 stars → Google review · 1–3 → private feedback form
-var GOOGLE_REVIEW_URL = "https://g.page/r/PLACEHOLDER/review";
-var stars = document.querySelectorAll('.star-btn');
-stars.forEach(function(btn){
-  btn.addEventListener('mouseenter',function(){
-    var v=+btn.dataset.v;
-    stars.forEach(function(s){s.classList.toggle('lit',+s.dataset.v<=v);});
-  });
-  btn.addEventListener('mouseleave',function(){stars.forEach(function(s){s.classList.remove('lit');});});
-  btn.addEventListener('click',function(){
-    var v=+btn.dataset.v;
-    if(v>=4){window.location.href=GOOGLE_REVIEW_URL;}
-    else{window.location.href="private.html?rating="+v;}
-  });
-});
-</script>
+  </header>
+
+  <section class="review-hero">
+    <div class="wrap">
+      <div class="stars">★★★★★</div>
+      <h1>How was your visit to Red Cafe QE2?</h1>
+      <p>A quick review helps other QEII locals find us — and it genuinely makes a small café's day. It only takes about 30 seconds.</p>
+      <div class="review-actions">
+        <!-- Placeholder: swap for the café's real Google review link once the listing is set up. -->
+        <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&query=Red+Cafe+QE2+Burwood+Christchurch" target="_blank" rel="noopener">Leave a Google review</a>
+        <a class="btn btn--ghost" style="border-color:rgba(255,255,255,.55);color:#fff" href="mailto:hello@redcafeqe2.co.nz?subject=Feedback%20for%20Red%20Cafe%20QE2">Tell us privately instead</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="wrap" style="text-align:center;max-width:640px;">
+      <span class="eyebrow" style="justify-content:center;">Thank you</span>
+      <h2 style="font-size:clamp(1.6rem,3.4vw,2.3rem);margin:14px 0 12px;">Every review counts</h2>
+      <p style="color:var(--ink-soft);">We're a small, family-run café by QEII Park. Whether it's the coffee, the brunch or just the welcome — if you've got a moment, your words help our neighbours find us. Cheers from Yaling and the team.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__bottom" style="border:0;justify-content:center;">
+        <span>© <span id="year">2026</span> Red Cafe QE2 · Burwood, Christchurch · <a href="index.html">Home</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
 </body>
 </html>

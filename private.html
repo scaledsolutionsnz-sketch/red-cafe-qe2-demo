@@ -1,64 +1,41 @@
 <!DOCTYPE html>
 <html lang="en-NZ">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Your Feedback | Red Cafe QE2</title>
-<meta name="description" content="Share your feedback with Red Cafe QE2 directly. We read every message and use it to do better.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23c4402e'/%3E%3Ctext x='50' y='70' font-family='Arial' font-size='58' font-weight='bold' fill='white' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800;900&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Demo Preview | Red Cafe QE2</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d8392b'/%3E%3Ctext x='16' y='22' font-size='16' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<div class="review-wrap">
-  <div class="review-card" style="text-align:left">
-    <div style="text-align:center"><div class="dot">R</div></div>
-    <div id="form-view">
-      <h1 style="text-align:center">Tell us what happened</h1>
-      <p style="text-align:center">We're sorry it wasn't five stars. Your feedback comes straight to the team at Red Cafe QE2 — we'll read it and put it right.</p>
-      <form class="form-card" style="box-shadow:none;padding:24px 0 0" action="https://formsubmit.co/theredcafe@xtra.co.nz" method="POST" id="pf">
-        <input type="hidden" name="_subject" value="Private feedback from Red Cafe QE2 website">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_template" value="table">
-        <div class="field"><label for="name">Name</label><input id="name" type="text" name="Name" placeholder="Your name" required></div>
-        <div class="field"><label for="email">Email</label><input id="email" type="email" name="Email" placeholder="you@email.com" required></div>
-        <div class="field"><label for="rating">Your rating</label><input id="rating" type="text" name="Rating" readonly></div>
-        <div class="field"><label for="fb">What could we have done better?</label><textarea id="fb" name="Feedback" placeholder="Tell us about your visit — the coffee, the food, the service. The detail helps." required></textarea></div>
-        <button type="submit" class="btn btn-primary">Send feedback</button>
-      </form>
-      <a href="index.html" class="review-back" style="display:block;text-align:center">← Back to home</a>
-    </div>
-    <div class="success-box" id="success-view">
-      <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></div>
-      <h1>Thank you</h1>
-      <p style="color:var(--ink-soft);margin-top:8px">We appreciate you taking the time. The team will read your message and follow up if you'd like us to.</p>
-      <a href="index.html" class="btn btn-primary" style="margin-top:22px">Back to home</a>
-    </div>
-  </div>
-</div>
-<script>
-// Pre-fill rating from URL
-var params=new URLSearchParams(window.location.search);
-var r=params.get('rating');
-var ratingField=document.getElementById('rating');
-if(r&&+r>=1&&+r<=5){ratingField.value=r+' / 5 stars';}
-else{ratingField.value='Not specified';}
+  <div class="subpage">
+    <a class="back" href="index.html">← Back to site</a>
+    <h1>Private demo preview</h1>
+    <p class="updated">For Red Cafe QE2 · Burwood, Christchurch</p>
+    <p>Kia ora Yaling — this is a private working preview of a website concept for <strong>Red Cafe QE2</strong>. It's here for you to look over before anything goes public, and it isn't listed on search engines.</p>
 
-// Success state after submit (no redirect away)
-var form=document.getElementById('pf');
-form.addEventListener('submit',function(e){
-  e.preventDefault();
-  var data=new FormData(form);
-  fetch(form.action,{method:'POST',body:data,headers:{'Accept':'application/json'}})
-    .then(function(){showSuccess();})
-    .catch(function(){showSuccess();});
-});
-function showSuccess(){
-  document.getElementById('form-view').style.display='none';
-  document.getElementById('success-view').classList.add('show');
-}
-</script>
+    <h2>What's in this demo</h2>
+    <ul>
+      <li>A one-page site: hero, menu highlights, about, the team, reviews and a "visit us" section with your hours, phone and a map.</li>
+      <li>A live enquiry form (catering, bookings, functions) that emails the café directly.</li>
+      <li>A review page that points happy customers to your Google listing.</li>
+      <li>Tap-to-call phone and an Instagram/social-ready link preview.</li>
+    </ul>
+
+    <h2>What's a placeholder</h2>
+    <ul>
+      <li>Photos are stock café images — we'd swap in real shots of Red Cafe QE2.</li>
+      <li>Reviews shown are examples, clearly labelled as such.</li>
+      <li>Opening hours, address and the Google review link are placeholders to confirm.</li>
+    </ul>
+
+    <h2>Next step</h2>
+    <p>Have a look and tell us what to change — wording, colours, menu sections, photos, anything. Reach us any time on <a href="tel:+64220767834">022 076 7834</a>.</p>
+  </div>
+  <script src="app.js"></script>
 </body>
 </html>
